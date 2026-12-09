@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es-UY">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clínica Dental Arenal, turnos online</title>
+  <meta name="claude:search" content="Página web de ejemplo de un consultorio odontológico con reserva de turnos online. El paciente ve los próximos horarios libres, elige motivo, profesional, día y hora, y ve la confirmación por WhatsApp. Diseño limpio en petróleo y rosa, con un botón para verla con otra marca.">
+  <meta name="description" content="Pedí tu turno online en Clínica Dental Arenal: ortodoncia, implantes, endodoncia, odontopediatría y urgencias en el día.">
+  <meta name="theme-color" content="#16343B">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <div class="demo-bar" role="note">
+    <p>Esto es una demo de <a href="https://pexouy.com">Pexo</a>: así puede verse la web y la agenda de tu consultorio, con tu marca.</p>
+    <button type="button" class="demo-bar__switch" data-action="skin" aria-pressed="false">Ver con otra marca</button>
+  </div>
+
+  <header class="top">
+    <div class="wrap top__inner">
+      <a class="brand" href="#" aria-label="Inicio">
+        <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6c-4.5-3-12-2.4-12 6.2 0 6 2.6 9 3.6 15.6.8 5 2 7.2 3.8 7.2 2.6 0 2.4-9.2 4.6-9.2s2 9.2 4.6 9.2c1.8 0 3-2.2 3.8-7.2 1-6.6 3.6-9.6 3.6-15.6C32 3.6 24.5 3 20 6Z"/></svg>
+        <span class="brand__name" data-skin-text="name">Clínica Dental Arenal</span>
+      </a>
+      <nav class="top__nav" aria-label="Secciones">
+        <a href="#especialidades">Especialidades</a>
+        <a href="#equipo">Equipo</a>
+        <a href="#visita">Cómo llegar</a>
+      </nav>
+      <button type="button" class="btn btn--solid btn--sm" data-action="book">Pedir turno</button>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <h1>Elegí tu turno vos, a la hora que te quede cómoda.</h1>
+          <p class="lead">Ves los horarios libres de cada profesional, reservás en dos minutos y te avisamos por WhatsApp el día antes. La primera consulta de evaluación no tiene costo.</p>
+          <div class="hero__actions">
+            <button type="button" class="btn btn--solid" data-action="book">Pedir turno</button>
+            <a class="btn btn--ghost" href="#urgencias">Tengo una urgencia</a>
+          </div>
+        </div>
+
+        <aside class="slots" aria-labelledby="slots-title">
+          <div class="slots__head">
+            <h2 id="slots-title">Próximos turnos libres</h2>
+            <p>Primera consulta, 30 minutos</p>
+          </div>
+          <ul class="slots__list" id="hero-slots"></ul>
+          <button type="button" class="slots__more" data-action="book">Ver todos los horarios</button>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="especialidades" aria-labelledby="esp-title">
+      <div class="wrap">
+        <div class="section__head">
+          <h2 id="esp-title">Especialidades</h2>
+          <p>Cada profesional tiene su agenda. Si no sabés qué necesitás, empezá por una primera consulta y te orientamos.</p>
+        </div>
+        <ul class="specs" id="specs"></ul>
+      </div>
+    </section>
+
+    <section class="urgent" id="urgencias" aria-labelledby="urg-title">
+      <div class="wrap urgent__inner">
+        <div>
+          <h2 id="urg-title">¿Te duele? Te atendemos en el día.</h2>
+          <p>Guardamos lugar para urgencias todos los días a las 9:00 y a las 18:00. Reservá y llegá unos minutos antes.</p>
+        </div>
+        <button type="button" class="btn btn--light" data-action="book" data-type="urgencia">Reservar urgencia de hoy</button>
+      </div>
+    </section>
+
+    <section class="section" id="equipo" aria-labelledby="team-title">
+      <div class="wrap">
+        <div class="section__head">
+          <h2 id="team-title">El equipo</h2>
+          <p>Cinco odontólogos, cada uno en lo suyo.</p>
+        </div>
+        <ul class="team" id="team"></ul>
+      </div>
+    </section>
+
+    <section class="section section--tint" aria-labelledby="first-title">
+      <div class="wrap first">
+        <div class="section__head">
+          <h2 id="first-title">Tu primera consulta</h2>
+          <p>Sin costo y sin compromiso. Dura unos 30 minutos.</p>
+        </div>
+        <ol class="steps">
+          <li><h3>Reservás online</h3><p>Elegís el motivo, el profesional y el horario. Te llega la confirmación por WhatsApp.</p></li>
+          <li><h3>Te revisamos</h3><p>Escuchamos qué te pasa, revisamos y, si hace falta, sacamos una radiografía.</p></li>
+          <li><h3>Te llevás el presupuesto</h3><p>Por escrito, con el plan de tratamiento y las opciones de pago en cuotas.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="visita" aria-labelledby="visit-title">
+      <div class="wrap visit">
+        <div>
+          <h2 id="visit-title">Cómo llegar</h2>
+          <address>
+            <span data-skin-text="address">Av. Brasil 2840, Pocitos, Montevideo</span><br>
+            A dos cuadras de la rambla. Hay rampa y ascensor.
+          </address>
+          <dl class="hours">
+            <div><dt>Lunes a viernes</dt><dd>9:00 a 20:00</dd></div>
+            <div><dt>Sábados</dt><dd>9:00 a 13:00</dd></div>
+          </dl>
+        </div>
+        <div class="visit__policies">
+          <h3>Antes de venir</h3>
+          <ul>
+            <li>Si no podés venir, cancelá desde el mensaje de WhatsApp hasta 24 horas antes y el lugar le queda a otro paciente.</li>
+            <li>Aceptamos tarjetas de crédito y débito, Mercado Pago y transferencia. Los tratamientos se pueden pagar en cuotas.</li>
+            <li>Cada seis meses te recordamos el control, así no tenés que acordarte.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__inner">
+      <p><span data-skin-text="name">Clínica Dental Arenal</span> es un consultorio ficticio.</p>
+      <p>Página y agenda de ejemplo hechas por <a href="https://pexouy.com">Pexo</a>. Es software a medida: se adapta a cómo trabaja cada consultorio y lleva su imagen.</p>
+    </div>
+  </footer>
+
+  <!-- Reserva -->
+  <dialog class="book" id="book" aria-labelledby="book-title">
+    <form method="dialog" class="book__inner" novalidate>
+      <header class="book__head">
+        <div>
+          <p class="book__step" id="book-step" aria-live="polite"></p>
+          <h2 id="book-title">Pedir turno</h2>
+        </div>
+        <button type="button" class="book__close" data-action="close" aria-label="Cerrar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </header>
+      <div class="book__progress" aria-hidden="true"><span id="book-bar"></span></div>
+      <div class="book__body" id="book-body"></div>
+      <footer class="book__foot" id="book-foot">
+        <button type="button" class="btn btn--ghost" data-action="back">Volver</button>
+        <button type="button" class="btn btn--solid" data-action="next">Seguir</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
