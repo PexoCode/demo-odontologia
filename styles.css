@@ -52,7 +52,8 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; overflow-x: hidden; }
+@media (prefers-reduced-motion: no-preference) { html:focus-within { scroll-behavior: smooth; } }
 body {
   margin: 0;
   background: var(--bg);
@@ -329,7 +330,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
    Una sola secuencia de carga en el hero; el resto aparece
    cuando entra en pantalla. Todo con transform/opacity.
    ========================================================= */
-.hero { position: relative; overflow: clip; }
+.hero { position: relative; overflow: hidden; overflow: clip; }
 .hero::before {
   content: ""; position: absolute; z-index: -1; width: 70vmax; aspect-ratio: 1; right: -22vmax; top: -30vmax;
   background: radial-gradient(closest-side, var(--tint), transparent 70%);

@@ -3,6 +3,12 @@
 (() => {
   "use strict";
   document.documentElement.classList.add("js");
+  // Al abrir o recargar, la página arranca siempre arriba (salvo que el link apunte a una sección).
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  const toTop = () => { if (!location.hash) window.scrollTo({ top: 0, left: 0, behavior: "instant" }); };
+  toTop();
+  window.addEventListener("load", toTop, { once: true });
+  window.addEventListener("pageshow", (e) => { if (e.persisted) toTop(); });
 
   // ---------- Datos ----------
   const TOOTH = "M12 3.4c-2.2-1.5-6-1.2-6 3.2 0 3.1 1.3 4.7 1.8 8.1.4 2.6 1 3.9 1.9 3.9 1.3 0 1.2-4.8 2.3-4.8s1 4.8 2.3 4.8c.9 0 1.5-1.3 1.9-3.9.5-3.4 1.8-5 1.8-8.1 0-4.4-3.8-4.7-6-3.2Z";
