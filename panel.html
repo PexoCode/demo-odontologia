@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es-UY">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel del consultorio, Clínica Dental Arenal</title>
+  <meta name="claude:search" content="Panel interno de ejemplo de un consultorio odontológico: agenda del día y de la semana por odontólogo, ficha de cada paciente con tratamiento en cuotas y alertas, y recordatorios por WhatsApp. Se entra como recepción o como cada profesional.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#16343B">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body class="panel-body">
+  <a class="skip" href="#main">Saltar al contenido</a>
+
+  <!-- Entrada de demo -->
+  <section class="login" id="login" hidden aria-labelledby="login-title">
+    <div class="login__card">
+      <a class="brand" href="./">
+        <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6c-4.5-3-12-2.4-12 6.2 0 6 2.6 9 3.6 15.6.8 5 2 7.2 3.8 7.2 2.6 0 2.4-9.2 4.6-9.2s2 9.2 4.6 9.2c1.8 0 3-2.2 3.8-7.2 1-6.6 3.6-9.6 3.6-15.6C32 3.6 24.5 3 20 6Z"/></svg>
+        <span class="brand__name" data-skin-text="name">Clínica Dental Arenal</span>
+      </a>
+      <h1 id="login-title">Panel del consultorio</h1>
+      <p class="login__lead">Es una demo: elegí con quién entrar. Recepción ve las agendas de todos; cada odontólogo ve solo sus consultas.</p>
+      <ul class="login__list" id="login-list"></ul>
+      <p class="login__foot"><a href="./">Volver a la web del consultorio</a></p>
+    </div>
+  </section>
+
+  <!-- Panel -->
+  <div class="shell" id="app" hidden>
+    <aside class="side" aria-label="Menú del panel">
+      <a class="brand side__brand" href="./" title="Ver la web del consultorio">
+        <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6c-4.5-3-12-2.4-12 6.2 0 6 2.6 9 3.6 15.6.8 5 2 7.2 3.8 7.2 2.6 0 2.4-9.2 4.6-9.2s2 9.2 4.6 9.2c1.8 0 3-2.2 3.8-7.2 1-6.6 3.6-9.6 3.6-15.6C32 3.6 24.5 3 20 6Z"/></svg>
+        <span class="brand__name" data-skin-text="name">Clínica Dental Arenal</span>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="#hoy" data-view="hoy"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Hoy</span></a>
+        <a href="#agenda" data-view="agenda"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Agenda</span></a>
+        <a href="#pacientes" data-view="pacientes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.5" cy="8.5" r="3.5"/><path d="M3 19.5c.8-3.4 3.4-5.2 6.5-5.2s5.7 1.8 6.5 5.2M16 5.4a3.3 3.3 0 0 1 0 6.3M18 14.6c1.6.7 2.7 2.3 3 4.9"/></svg><span>Pacientes</span></a>
+        <a href="#recordatorios" data-view="recordatorios"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a9 9 0 0 0-7.8 13.4L3 21l4.2-1.1A9 9 0 1 0 12 3.5Z"/><path d="M8.5 11h7M8.5 14h4.5"/></svg><span>Recordatorios</span><b class="nav__badge" id="nav-badge" hidden></b></a>
+      </nav>
+      <div class="side__foot">
+        <div class="me" id="me"></div>
+        <button type="button" class="side__link" data-action="skin">Ver con otra marca</button>
+        <button type="button" class="side__link" data-action="logout">Cambiar de usuario</button>
+      </div>
+    </aside>
+
+    <main class="main" id="main" tabindex="-1"></main>
+  </div>
+
+  <!-- Detalle de turno -->
+  <dialog class="book drawer" id="drawer" aria-labelledby="drawer-title">
+    <div class="book__inner">
+      <header class="book__head">
+        <div>
+          <p class="book__step" id="drawer-kicker"></p>
+          <h2 id="drawer-title"></h2>
+        </div>
+        <button type="button" class="book__close" data-action="close-drawer" aria-label="Cerrar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </header>
+      <div class="book__body" id="drawer-body"></div>
+    </div>
+  </dialog>
+
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>

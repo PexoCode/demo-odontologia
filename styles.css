@@ -84,6 +84,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
   border: 1.5px solid currentColor; background: transparent; border-radius: 999px;
   padding: .2rem .8rem; font-size: .85rem; font-weight: 700;
 }
+.demo-bar__switch { text-decoration: none; color: inherit; }
+.done__panel { margin-top: 1.2rem; font-size: .92rem; }
+.done__panel a { color: var(--accent); font-weight: 700; }
 .demo-bar__switch:hover { background: var(--ink); color: var(--soft); }
 
 /* Encabezado */

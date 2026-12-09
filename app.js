@@ -12,18 +12,6 @@
 
   // ---------- Datos ----------
   const TOOTH = "M12 3.4c-2.2-1.5-6-1.2-6 3.2 0 3.1 1.3 4.7 1.8 8.1.4 2.6 1 3.9 1.9 3.9 1.3 0 1.2-4.8 2.3-4.8s1 4.8 2.3 4.8c.9 0 1.5-1.3 1.9-3.9.5-3.4 1.8-5 1.8-8.1 0-4.4-3.8-4.7-6-3.2Z";
-  const SKINS = {
-    arenal: { name: "Clínica Dental Arenal", address: "Av. Brasil 2840, Pocitos, Montevideo", theme: "#16343B" },
-    prado: { name: "Sonrisa Prado", address: "Av. Agraciada 3410, Prado, Montevideo", theme: "#2B2550" },
-  };
-
-  const TYPES = [
-    { id: "primera", name: "Primera consulta", desc: "Evaluación y presupuesto. Sin costo.", min: 30 },
-    { id: "control", name: "Control y limpieza", desc: "Revisión de rutina y limpieza.", min: 45 },
-    { id: "tratamiento", name: "Sesión de tratamiento", desc: "Si ya estás en tratamiento con nosotros.", min: 60 },
-    { id: "urgencia", name: "Urgencia", desc: "Dolor, golpe o algo que se rompió. Hoy mismo.", min: 20 },
-  ];
-
   const SPECS = [
     { name: "Odontología general", desc: "Controles, limpiezas, caries y arreglos. El punto de partida para toda la familia.", type: "control",
       icon: `<path pathLength="1" d="${TOOTH}"/><path pathLength="1" d="M9.2 7.4c.3-1.2 1.2-1.8 2.3-1.6"/>` },
@@ -37,87 +25,7 @@
       icon: `<path pathLength="1" d="M10 8c-1.6-1.1-4.5-.9-4.5 2.4 0 2.2 1 3.4 1.4 5.9.3 1.9.8 2.7 1.4 2.7 1 0 .9-3.4 1.7-3.4s.7 3.4 1.7 3.4c.6 0 1.1-.8 1.4-2.7.4-2.5 1.4-3.7 1.4-5.9 0-3.3-2.9-3.5-4.5-2.4Z"/><path pathLength="1" d="M18 2.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9Z"/>` },
   ];
 
-  // days: 1 = lunes ... 6 = sábado. Horas en minutos desde medianoche.
-  const PROS = [
-    { id: "rossi", name: "Dr. Pablo Rossi", spec: "Odontología general", initials: "PR", days: [1, 2, 3, 4, 5, 6], from: 9 * 60, to: 20 * 60 },
-    { id: "ferreira", name: "Dra. Lucía Ferreira", spec: "Ortodoncia", initials: "LF", days: [1, 3, 5], from: 14 * 60, to: 20 * 60 },
-    { id: "olivera", name: "Dr. Martín Olivera", spec: "Implantes y cirugía", initials: "MO", days: [2, 4], from: 9 * 60, to: 17 * 60 },
-    { id: "mendez", name: "Dra. Carolina Méndez", spec: "Endodoncia", initials: "CM", days: [1, 2, 4, 5], from: 9 * 60, to: 14 * 60 },
-    { id: "suarez", name: "Dra. Ana Suárez", spec: "Odontopediatría", initials: "AS", days: [2, 3, 5, 6], from: 9 * 60, to: 13 * 60 },
-  ];
-  const URGENT_TIMES = [9 * 60, 18 * 60];
-
-  // ---------- Fechas y horarios ----------
-  const DAY_SHORT = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"];
-  const DAY_LONG = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
-  const MONTHS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "setiembre", "octubre", "noviembre", "diciembre"];
-
-  const startOfDay = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
-  const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
-  const sameDay = (a, b) => a.toDateString() === b.toDateString();
-  const hhmm = (m) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`;
-  const today = () => startOfDay(new Date());
-  const nowMin = () => { const n = new Date(); return n.getHours() * 60 + n.getMinutes(); };
-
-  function dayLabel(d) {
-    const t = today();
-    if (sameDay(d, t)) return "Hoy";
-    if (sameDay(d, addDays(t, 1))) return "Mañana";
-    return `${DAY_LONG[d.getDay()][0].toUpperCase()}${DAY_LONG[d.getDay()].slice(1)} ${d.getDate()}`;
-  }
-  const longDate = (d) => `${DAY_LONG[d.getDay()]} ${d.getDate()} de ${MONTHS[d.getMonth()]}`;
-
-  // Pseudoaleatorio estable: el mismo día y profesional muestran siempre los mismos huecos.
-  function rand(seed) {
-    let h = 2166136261;
-    for (let i = 0; i < seed.length; i++) { h ^= seed.charCodeAt(i); h = Math.imul(h, 16777619); }
-    return ((h >>> 0) % 1000) / 1000;
-  }
-
-  function freeSlots(pro, date, type) {
-    const dow = date.getDay();
-    if (!pro.days.includes(dow)) return [];
-    const isSat = dow === 6;
-    const from = pro.from;
-    const to = isSat ? Math.min(pro.to, 13 * 60) : pro.to;
-    const isToday = sameDay(date, today());
-    const limit = isToday ? nowMin() + 45 : -1;
-    const out = [];
-    if (type === "urgencia") {
-      if (pro.id !== "rossi") return [];
-      for (const m of URGENT_TIMES) if (m >= from && m < to && m > limit) out.push(m);
-      return out;
-    }
-    for (let m = from; m + 30 <= to; m += 30) {
-      if (URGENT_TIMES.includes(m) && pro.id === "rossi") continue;
-      if (m <= limit) continue;
-      if (m === 13 * 60) continue; // almuerzo
-      if (rand(`${date.toDateString()}|${pro.id}|${m}`) < 0.58) continue; // ocupado
-      out.push(m);
-    }
-    return out;
-  }
-
-  function prosFor(typeId) {
-    if (typeId === "urgencia") return PROS.filter((p) => p.id === "rossi");
-    return PROS;
-  }
-
-  function openDays(n) {
-    const out = [];
-    for (let d = today(); out.length < n; d = addDays(d, 1)) if (d.getDay() !== 0) out.push(d);
-    return out;
-  }
-
-  function nextFree(pros, type, max) {
-    const res = [];
-    for (const d of openDays(14)) {
-      for (const p of pros) for (const m of freeSlots(p, d, type)) res.push({ pro: p, date: d, min: m });
-      if (new Set(res.map((r) => r.pro.id)).size >= Math.min(max, pros.length)) break;
-    }
-    res.sort((a, b) => a.date - b.date || a.min - b.min);
-    return res;
-  }
+  const { SKINS, TYPES, PROS, DAY_SHORT, addDays, sameDay, hhmm, today, dayLabel, longDate, freeSlots, prosFor, openDays, nextFree } = window.Clinica;
 
   // ---------- Hero, especialidades y equipo ----------
   const $ = (s, el = document) => el.querySelector(s);
@@ -297,7 +205,8 @@
         <div class="typing" aria-hidden="true"><span></span><span></span><span></span></div>
         <p class="wa__msg wa__msg--later">Te recordamos tu turno de mañana a las ${hhmm(st.min)}. ¿Venís?</p>
         <div class="wa__btns"><span>Confirmo</span><span>Necesito cambiarlo</span><span>Cancelar</span></div>
-      </div></div>`;
+      </div>
+      <p class="done__panel">Esto es lo que ve el paciente. El consultorio lo recibe al instante en su panel: <a href="panel.html">ver el turno en el panel</a>.</p></div>`;
   }
 
   function validate() {
@@ -314,6 +223,10 @@
     if (st.step === 3 && !validate()) { render(); body.querySelector("[aria-invalid]").focus(); return; }
     if (st.step === 1 && st.type === "urgencia") st.pro = "rossi";
     if (st.step === 2 && st.pro !== "any") st.slotPro = st.pro;
+    if (st.step === 3) {
+      window.Clinica.addBooking({ pro: st.slotPro || st.pro, date: st.date, min: st.min, type: st.type, name: st.name, phone: st.phone, note: st.note });
+      renderHeroSlots(false); renderTeam();
+    }
     st.step++;
     dir = 1;
     render();
@@ -361,6 +274,7 @@
   let skin = "arenal";
   function setSkin(name) {
     skin = name;
+    window.Clinica.saveSkin(name);
     document.documentElement.dataset.skin = name;
     document.querySelectorAll("[data-skin-text]").forEach((el) => { el.textContent = SKINS[name][el.dataset.skinText]; });
     document.querySelector('meta[name="theme-color"]').content = SKINS[name].theme;
@@ -382,6 +296,7 @@
     else if (a === "skin") setSkin(skin === "arenal" ? "prado" : "arenal");
   });
 
+  if (window.Clinica.getSkin() !== "arenal") setSkin(window.Clinica.getSkin());
   renderHeroSlots(true);
   const io = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
     for (const e of entries) {
