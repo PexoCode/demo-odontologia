@@ -2,8 +2,10 @@
    Los horarios libres se generan en el navegador (en un sistema real vienen de la agenda). */
 (() => {
   "use strict";
+  document.documentElement.classList.add("js");
 
   // ---------- Datos ----------
+  const TOOTH = "M12 3.4c-2.2-1.5-6-1.2-6 3.2 0 3.1 1.3 4.7 1.8 8.1.4 2.6 1 3.9 1.9 3.9 1.3 0 1.2-4.8 2.3-4.8s1 4.8 2.3 4.8c.9 0 1.5-1.3 1.9-3.9.5-3.4 1.8-5 1.8-8.1 0-4.4-3.8-4.7-6-3.2Z";
   const SKINS = {
     arenal: { name: "Clínica Dental Arenal", address: "Av. Brasil 2840, Pocitos, Montevideo", theme: "#16343B" },
     prado: { name: "Sonrisa Prado", address: "Av. Agraciada 3410, Prado, Montevideo", theme: "#2B2550" },
@@ -17,11 +19,16 @@
   ];
 
   const SPECS = [
-    { name: "Odontología general", desc: "Controles, limpiezas, caries y arreglos. El punto de partida para toda la familia.", type: "control" },
-    { name: "Ortodoncia", desc: "Brackets y alineadores transparentes, para chicos y adultos.", type: "primera" },
-    { name: "Implantes y cirugía", desc: "Reemplazo de piezas, extracciones y muelas de juicio.", type: "primera" },
-    { name: "Endodoncia", desc: "Tratamientos de conducto, con anestesia y sin apuro.", type: "primera" },
-    { name: "Odontopediatría", desc: "Atención para los más chicos, desde el primer diente.", type: "primera" },
+    { name: "Odontología general", desc: "Controles, limpiezas, caries y arreglos. El punto de partida para toda la familia.", type: "control",
+      icon: `<path pathLength="1" d="${TOOTH}"/><path pathLength="1" d="M9.2 7.4c.3-1.2 1.2-1.8 2.3-1.6"/>` },
+    { name: "Ortodoncia", desc: "Brackets y alineadores transparentes, para chicos y adultos.", type: "primera",
+      icon: `<rect pathLength="1" x="2.5" y="6" width="5.5" height="12" rx="2.4"/><rect pathLength="1" x="9.25" y="5" width="5.5" height="14" rx="2.4"/><rect pathLength="1" x="16" y="6" width="5.5" height="12" rx="2.4"/><line pathLength="1" x1="1" y1="12" x2="23" y2="12"/>` },
+    { name: "Implantes y cirugía", desc: "Reemplazo de piezas, extracciones y muelas de juicio.", type: "primera",
+      icon: `<path pathLength="1" d="M6.5 3.5h11c.6 0 1 .5.9 1.1l-.9 4.4H6.5l-.9-4.4c-.1-.6.3-1.1.9-1.1Z"/><path pathLength="1" d="M8.5 11.5h7M9 14.5h6M9.5 17.5h5M12 20.5v1"/>` },
+    { name: "Endodoncia", desc: "Tratamientos de conducto, con anestesia y sin apuro.", type: "primera",
+      icon: `<path pathLength="1" d="${TOOTH}"/><path pathLength="1" d="M10.3 9.5l-.6 6M13.7 9.5l.6 6"/>` },
+    { name: "Odontopediatría", desc: "Atención para los más chicos, desde el primer diente.", type: "primera",
+      icon: `<path pathLength="1" d="M10 8c-1.6-1.1-4.5-.9-4.5 2.4 0 2.2 1 3.4 1.4 5.9.3 1.9.8 2.7 1.4 2.7 1 0 .9-3.4 1.7-3.4s.7 3.4 1.7 3.4c.6 0 1.1-.8 1.4-2.7.4-2.5 1.4-3.7 1.4-5.9 0-3.3-2.9-3.5-4.5-2.4Z"/><path pathLength="1" d="M18 2.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9Z"/>` },
   ];
 
   // days: 1 = lunes ... 6 = sábado. Horas en minutos desde medianoche.
@@ -123,8 +130,8 @@
       if (picked.length === 4) break;
     }
     picked.sort((a, b) => a.date - b.date || a.min - b.min);
-    $("#hero-slots").innerHTML = picked.map((s) => `
-      <li><button type="button" class="slot${animate ? " is-new" : ""}" data-action="book" data-type="primera" data-pro="${s.pro.id}" data-date="${s.date.toISOString()}" data-min="${s.min}">
+    $("#hero-slots").innerHTML = picked.map((s, i) => `
+      <li><button type="button" class="slot${animate ? " is-new" : ""}" style="--i:${i}" data-action="book" data-type="primera" data-pro="${s.pro.id}" data-date="${s.date.toISOString()}" data-min="${s.min}">
         <span class="slot__time">${hhmm(s.min)}<span class="slot__day">${dayLabel(s.date)}</span></span>
         <span class="slot__who"><strong>${esc(s.pro.name)}</strong><span>${esc(s.pro.spec)}</span></span>
         <span class="slot__cta" aria-hidden="true">Reservar</span>
@@ -134,7 +141,7 @@
   function renderSpecs() {
     $("#specs").innerHTML = SPECS.map((s) => {
       const pro = PROS.find((p) => p.spec === s.name);
-      return `<li class="spec"><h3>${esc(s.name)}</h3><p>${esc(s.desc)}</p>
+      return `<li class="spec" style="--i:${SPECS.indexOf(s)}"><span class="spec__icon" aria-hidden="true"><svg viewBox="0 0 24 24">${s.icon}</svg></span><h3>${esc(s.name)}</h3><p>${esc(s.desc)}</p>
         <button type="button" class="spec__book" data-action="book" data-type="${s.type}" data-pro="${pro.id}">Pedir turno<span class="sr"> de ${esc(s.name.toLowerCase())}</span></button></li>`;
     }).join("");
   }
@@ -143,7 +150,7 @@
     $("#team").innerHTML = PROS.map((p, i) => {
       const n = nextFree([p], "primera", 1)[0];
       const next = n ? `Próximo libre: <button type="button" data-action="book" data-type="primera" data-pro="${p.id}" data-date="${n.date.toISOString()}" data-min="${n.min}">${dayLabel(n.date).toLowerCase()} ${hhmm(n.min)}</button>` : "";
-      return `<li class="member">
+      return `<li class="member" style="--i:${i}">
         <div class="member__face" style="background: var(${i % 2 ? "--tint" : "--soft"})" aria-hidden="true">${p.initials}</div>
         <h3>${esc(p.name)}</h3><p>${esc(p.spec)}</p>
         <p class="member__next">${next}</p></li>`;
@@ -156,6 +163,7 @@
   const foot = $("#book-foot");
   const STEPS = ["Motivo", "Profesional", "Día y horario", "Tus datos", "Listo"];
   let st;
+  let dir = 0; // 1 = avanza, -1 = vuelve, 0 = sin transición
 
   function reset() { st = { step: 0, type: null, pro: null, date: null, min: null, slotPro: null, name: "", phone: "", note: "", errors: {} }; }
 
@@ -189,7 +197,8 @@
     $("#book-title").textContent = st.step < 4 ? "Pedir turno" : "¡Listo!";
     $("#book-bar").style.width = `${((st.step + 1) / 5) * 100}%`;
     body.scrollTop = 0;
-    body.innerHTML = [stepType, stepPro, stepTime, stepData, stepDone][st.step]();
+    body.innerHTML = `<div class="pane${dir < 0 ? " pane--back" : ""}">${[stepType, stepPro, stepTime, stepData, stepDone][st.step]()}</div>`;
+    dir = 0;
     const [back, next] = foot.querySelectorAll("button");
     back.hidden = st.step === 0 || st.step === 4;
     next.textContent = st.step === 3 ? "Confirmar turno" : st.step === 4 ? "Cerrar" : "Seguir";
@@ -272,13 +281,15 @@
     const p = PROS.find((x) => x.id === (st.slotPro || st.pro));
     const first = st.name.trim().split(/\s+/)[0];
     const clinic = SKINS[skin].name;
-    return `<div class="done"><p class="done__title">Te esperamos, ${esc(first)}.</p>
+    const rays = [0, 45, 90, 135, 180, 225, 270, 315].map((a) => `<line class="done__ray" pathLength="1" x1="50" y1="-4" x2="50" y2="-14" transform="rotate(${a} 50 50)"/>`).join("");
+    return `<div class="done"><div class="done__badge" aria-hidden="true"><svg viewBox="0 0 100 100">${rays}<circle class="done__ring" pathLength="1" cx="50" cy="50" r="46"/><path class="done__check" pathLength="1" d="M31 51l13 13 26-27"/></svg></div><p class="done__title">Te esperamos, ${esc(first)}.</p>
       <p>Te mandamos la confirmación al ${esc(st.phone)}. Si no podés venir, cancelá desde el mismo mensaje hasta 24 horas antes.</p>
       <div style="margin-top:1.2rem">${slotSummary()}</div>
       <div class="wa" aria-label="Vista previa de los mensajes de WhatsApp">
         <p class="wa__label">Así te llegan los mensajes</p>
         <p class="wa__msg">Hola ${esc(first)}, tu turno en ${esc(clinic)} quedó reservado para el ${longDate(st.date)} a las ${hhmm(st.min)} con ${esc(p.name)}.</p>
-        <p class="wa__msg">Te recordamos tu turno de mañana a las ${hhmm(st.min)}. ¿Venís?</p>
+        <div class="typing" aria-hidden="true"><span></span><span></span><span></span></div>
+        <p class="wa__msg wa__msg--later">Te recordamos tu turno de mañana a las ${hhmm(st.min)}. ¿Venís?</p>
         <div class="wa__btns"><span>Confirmo</span><span>Necesito cambiarlo</span><span>Cancelar</span></div>
       </div></div>`;
   }
@@ -298,6 +309,7 @@
     if (st.step === 1 && st.type === "urgencia") st.pro = "rossi";
     if (st.step === 2 && st.pro !== "any") st.slotPro = st.pro;
     st.step++;
+    dir = 1;
     render();
     focusFirst();
   }
@@ -305,6 +317,7 @@
   function back() {
     st.step--;
     if (st.step === 1 && st.type === "urgencia") st.step = 0;
+    dir = -1;
     render();
     focusFirst();
   }
@@ -364,8 +377,17 @@
   });
 
   renderHeroSlots(true);
+  const io = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (e.target.classList.contains("urgent")) { e.target.classList.toggle("in", e.isIntersecting); continue; }
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    }
+  }, { rootMargin: "0px 0px -12% 0px" }) : null;
   renderSpecs();
   renderTeam();
   // Si la página queda abierta, los horarios que ya pasaron desaparecen.
+  document.querySelectorAll(".steps > li").forEach((li, i) => li.style.setProperty("--i", i));
+  const watched = document.querySelectorAll(".reveal, .reveal-group, .urgent");
+  if (io) watched.forEach((el) => io.observe(el)); else watched.forEach((el) => el.classList.add("in"));
   setInterval(() => { renderHeroSlots(false); renderTeam(); }, 5 * 60 * 1000);
 })();
